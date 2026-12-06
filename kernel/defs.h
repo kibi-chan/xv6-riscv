@@ -23,6 +23,11 @@ void            consoleinit(void);
 void            consoleintr(int);
 void            consputc(int);
 
+// rawconsole.c 追加
+void            rawconsoleinit(void);
+void            rawconsoleintr(int);
+void            rawconsputc(int);
+
 // exec.c
 int             kexec(char*, char**);
 
