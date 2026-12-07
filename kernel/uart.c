@@ -150,6 +150,6 @@ uartintr(void)
     int c = uartgetc();
     if (c == -1)
       break;
-    consoleintr(c);
+    console_input(c); // 変更
   }
 }

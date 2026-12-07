@@ -108,6 +108,15 @@ rawconsoleread(int user_dst, uint64 dst, int n)
 }
 
 void
+rawconsole_reset(void) // GPT-6 ⑤
+{
+  acquire(&rawcons.lock);
+  rawcons.r = 0;
+  rawcons.w = 0;
+  release(&rawcons.lock);
+}
+
+void
 rawconsoleintr(int c)
 {
   acquire(&rawcons.lock);

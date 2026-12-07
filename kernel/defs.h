@@ -22,6 +22,10 @@ void            bunpin(struct buf*);
 void            consoleinit(void);
 void            consoleintr(int);
 void            consputc(int);
+void            console_reset(void); // 追加
+void            console_set_mode(int); // 追加
+void            console_input(int); // 追加
+void            rawconsole_reset(void); // 追加
 
 // rawconsole.c 追加
 void            rawconsoleinit(void);
