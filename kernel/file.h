@@ -39,3 +39,5 @@ extern struct devsw devsw[];
 
 #define CONSOLE 1
 #define RAWCONSOLE 2 // 追加
+#define INPUT_MODE_CONSOLE    0 // 追加
+#define INPUT_MODE_RAWCONSOLE 1 // 追加

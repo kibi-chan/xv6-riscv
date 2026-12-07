@@ -80,6 +80,10 @@ fileclose(struct file *f)
     iput(ff.ip);
     end_op();
   }
+
+  if (ff.type == FD_DEVICE && ff.major == RAWCONSOLE) { // GPT-6 ⑥
+    console_set_mode(INPUT_MODE_CONSOLE);
+  }
 }
 
 // Get metadata about file f.

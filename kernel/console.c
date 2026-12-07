@@ -25,9 +25,6 @@
 #define BACKSPACE 0x100       // erase the last output character
 #define C(x)      ((x) - '@') // Control-x
 
-#define INPUT_MODE_CONSOLE    0   // GPT-6 ⑤
-#define INPUT_MODE_RAWCONSOLE 1   // GPT-6 ⑤
-
 //
 // send one character to the uart, but don't use
 // interrupts or sleep(). safe to be called from
@@ -59,6 +56,7 @@ struct {
 } cons;
 
 static int input_mode = INPUT_MODE_CONSOLE; // GPT-6 ⑤
+static struct spinlock mode_lock; // GPT-6 ⑤
 
 //
 // user write() system calls to the console go here.
@@ -208,6 +206,7 @@ void
 consoleinit(void)
 {
   initlock(&cons.lock, "cons");
+  initlock(&mode_lock, "mode"); // GPT-6 ⑤
 
   uartinit();
 
@@ -220,6 +219,8 @@ consoleinit(void)
 void
 console_set_mode(int mode) // GPT-6 ⑤
 {
+  acquire(&mode_lock);
+
   if (mode == INPUT_MODE_CONSOLE) {
     console_reset();
   } else if (mode == INPUT_MODE_RAWCONSOLE) {
@@ -227,14 +228,20 @@ console_set_mode(int mode) // GPT-6 ⑤
   }
 
   input_mode = mode;
+
+  release(&mode_lock);
 }
 
 void
 console_input(int c) // GPT-6 ⑤
 {
+  acquire(&mode_lock);
+
   if (input_mode == INPUT_MODE_CONSOLE) {
     consoleintr(c);
   } else {
     rawconsoleintr(c);
   }
+
+  release(&mode_lock);
 }

@@ -391,6 +391,10 @@ sys_open(void)
   iunlock(ip);
   end_op();
 
+  if (f->type == FD_DEVICE && f->major == RAWCONSOLE) { // GPT-6 ⑥
+    console_set_mode(INPUT_MODE_RAWCONSOLE);
+  }
+
   return fd;
 }
 
