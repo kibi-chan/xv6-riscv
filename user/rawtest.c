@@ -27,8 +27,6 @@ int main(void) {
         break;
     }
 
-    close(fd1);
-
     fd2 = open("rawconsole", O_RDONLY);
     if (fd2 < 0) {
         printf("rawconsole: open failed\n");
@@ -47,6 +45,18 @@ int main(void) {
     }
 
     close(fd2);
+
+    while (1) { // GPT-6 ⑦
+        if (read(fd1, &c, 1) != 1)
+        break;
+
+        printf("key: %c\n", c);
+
+        if (c == 'q')
+        break;
+    }
+
+    close(fd1);
 
     printf("\nTest finished\n");
     exit(0);
