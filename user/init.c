@@ -23,6 +23,8 @@ main(void)
   dup(0); // stdout
   dup(0); // stderr
 
+  mknod("rawconsole", RAWCONSOLE, 0); // GPT-6 ⑧
+
   for (;;) {
     printf("init: starting sh\n");
     pid = fork();
